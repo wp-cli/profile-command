@@ -178,7 +178,6 @@ Feature: Profile the template render stage
       | init              |
       | wp_loaded         |
 
-  @require-wp-4.0
   Scenario: Admin URL runs as a backend request and skips frontend stages
     Given a WP install
 
@@ -196,7 +195,6 @@ Feature: Profile the template render stage
       """
     And STDERR should be empty
 
-  @require-wp-4.0
   Scenario: Admin URL without --context=admin emits an error
     Given a WP install
 
