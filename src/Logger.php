@@ -259,14 +259,14 @@ class Logger {
 			return null;
 		}
 		if ( isset( $wp_object_cache->redis_calls ) && is_array( $wp_object_cache->redis_calls ) ) {
-			return (int) array_sum( $wp_object_cache->redis_calls );
+			return (int) array_sum( array_filter( $wp_object_cache->redis_calls, 'is_numeric' ) );
 		}
 		if ( isset( $wp_object_cache->cache_calls ) ) {
 			if ( is_int( $wp_object_cache->cache_calls ) ) {
 				return $wp_object_cache->cache_calls;
 			}
 			if ( is_array( $wp_object_cache->cache_calls ) ) {
-				return (int) array_sum( $wp_object_cache->cache_calls );
+				return (int) array_sum( array_filter( $wp_object_cache->cache_calls, 'is_numeric' ) );
 			}
 		}
 		if ( method_exists( $wp_object_cache, 'metrics' ) ) {

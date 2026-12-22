@@ -279,7 +279,7 @@ class Profiler {
 			$callback_count = 0;
 			$callbacks      = self::get_filter_callbacks( $current_filter );
 			if ( false !== $callbacks ) {
-				foreach ( $callbacks as $priority => $cbs ) {
+				foreach ( $callbacks as $cbs ) {
 					if ( is_array( $cbs ) ) {
 						$callback_count += count( $cbs );
 					}
@@ -379,8 +379,9 @@ class Profiler {
 		}
 
 		$current_filter = current_filter();
-		if ( ( 'stage' === $this->type && in_array( $current_filter, $this->current_stage_hooks, true ) )
-			|| ( 'hook' === $this->type && ! $this->focus ) ) {
+		if ( false !== $current_filter
+			&& ( ( 'stage' === $this->type && in_array( $current_filter, $this->current_stage_hooks, true ) )
+				|| ( 'hook' === $this->type && ! $this->focus ) ) ) {
 			assert( $this->loggers[ $current_filter ] instanceof Logger );
 			$this->loggers[ $current_filter ]->stop();
 			if ( 'stage' === $this->type ) {
@@ -388,7 +389,7 @@ class Profiler {
 				if ( is_int( $key ) && isset( $this->current_stage_hooks[ $key + 1 ] ) ) {
 					$pseudo_hook = "{$this->current_stage_hooks[$key+1]}:before";
 				} else {
-					$pseudo_hook        = "{$this->current_stage_hooks[$key]}:after";
+					$pseudo_hook        = "{$current_filter}:after";
 					$this->running_hook = $pseudo_hook;
 				}
 				$this->loggers[ $pseudo_hook ] = new Logger( array( 'hook' => $pseudo_hook ) );
@@ -410,7 +411,7 @@ class Profiler {
 		global $wpdb, $wp_object_cache;
 
 		if ( ! is_null( $this->tick_callback ) ) {
-			$time = microtime( true ) - $this->tick_start_time;
+			$time = microtime( true ) - ( $this->tick_start_time ?? 0.0 );
 
 			$callback_hash = md5( serialize( $this->tick_callback . $this->tick_location ) ); // phpcs:ignore
 			if ( ! isset( $this->loggers[ $callback_hash ] ) ) {
@@ -434,7 +435,7 @@ class Profiler {
 
 				if ( isset( $wpdb ) ) {
 					$total_queries = count( $wpdb->queries );
-					for ( $i = $this->tick_query_offset; $i < $total_queries; $i++ ) {
+					for ( $i = $this->tick_query_offset ?? 0; $i < $total_queries; $i++ ) {
 						$q_time                    = isset( $wpdb->queries[ $i ][1] ) ? $wpdb->queries[ $i ][1] : 0.0;
 						$current_q_time            = isset( $logger_data['query_time'] ) && is_numeric( $logger_data['query_time'] ) ? $logger_data['query_time'] : 0.0;
 						$q_time_val                = is_numeric( $q_time ) ? $q_time : 0.0;
@@ -450,10 +451,10 @@ class Profiler {
 					$misses = ! empty( $wp_object_cache->cache_misses ) ? $wp_object_cache->cache_misses : 0;
 
 					$current_hits              = isset( $logger_data['cache_hits'] ) && is_numeric( $logger_data['cache_hits'] ) ? $logger_data['cache_hits'] : 0;
-					$logger_data['cache_hits'] = ( $hits - $this->tick_cache_hit_offset ) + (int) $current_hits;
+					$logger_data['cache_hits'] = ( $hits - ( $this->tick_cache_hit_offset ?? 0 ) ) + (int) $current_hits;
 
 					$current_misses              = isset( $logger_data['cache_misses'] ) && is_numeric( $logger_data['cache_misses'] ) ? $logger_data['cache_misses'] : 0;
-					$logger_data['cache_misses'] = ( $misses - $this->tick_cache_miss_offset ) + (int) $current_misses;
+					$logger_data['cache_misses'] = ( $misses - ( $this->tick_cache_miss_offset ?? 0 ) ) + (int) $current_misses;
 
 					$total = $logger_data['cache_hits'] + $logger_data['cache_misses'];
 					if ( $total ) {
