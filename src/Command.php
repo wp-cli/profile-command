@@ -751,7 +751,7 @@ class Command {
 				// Skip if filtering by callback and this isn't the right one
 				if ( $callback && isset( $logger->callback ) ) {
 					// Normalize callback for comparison
-					$normalized_callback = trim( (string) $logger->callback );
+					$normalized_callback = trim( $logger->callback );
 					$normalized_filter   = trim( $callback );
 					if ( false === stripos( $normalized_callback, $normalized_filter ) ) {
 						continue;
