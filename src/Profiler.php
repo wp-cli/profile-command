@@ -279,7 +279,7 @@ class Profiler {
 			$callback_count = 0;
 			$callbacks      = self::get_filter_callbacks( $current_filter );
 			if ( false !== $callbacks ) {
-				foreach ( $callbacks as $priority => $cbs ) {
+				foreach ( $callbacks as $cbs ) {
 					if ( is_array( $cbs ) ) {
 						$callback_count += count( $cbs );
 					}
