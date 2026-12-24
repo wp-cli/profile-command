@@ -157,8 +157,8 @@ Feature: Profile the template render stage
       """
       <?php
       function wp_cli_profile_spotlight_query() {
-        global $wpdb;
-        $wpdb->query( 'SELECT 1 AS spotlight_test' );
+          global $wpdb;
+          $wpdb->query( 'SELECT 1 AS spotlight_test' );
       }
       add_action( 'init', 'wp_cli_profile_spotlight_query' );
       add_action( 'wp_loaded', 'wp_cli_profile_spotlight_query' );
