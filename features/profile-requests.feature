@@ -19,10 +19,13 @@ Feature: Profile HTTP requests
     And a wp-content/mu-plugins/http-requests.php file:
       """
       <?php
-      add_action( 'muplugins_loaded', function() {
-        wp_remote_get( 'https://www.apple.com/' );
-        wp_remote_post( 'https://www.example.com/', array( 'body' => 'test' ) );
-      });
+      add_action(
+          'muplugins_loaded',
+          function () {
+              wp_remote_get( 'https://www.apple.com/' );
+              wp_remote_post( 'https://www.example.com/', array( 'body' => 'test' ) );
+          }
+      );
       """
 
     When I run `wp profile requests --fields=method,url,status`
@@ -53,20 +56,26 @@ Feature: Profile HTTP requests
       """
       <?php
       add_filter(
-        'pre_http_request',
-        function () {
-          return array(
-            'headers'  => array(),
-            'body'     => '',
-            'response' => array( 'code' => 202, 'message' => 'Accepted' ),
-            'cookies'  => array(),
-          );
-        },
-        PHP_INT_MAX
+          'pre_http_request',
+          function () {
+              return array(
+                  'headers'  => array(),
+                  'body'     => '',
+                  'response' => array(
+                      'code'    => 202,
+                      'message' => 'Accepted',
+                  ),
+                  'cookies'  => array(),
+              );
+          },
+          PHP_INT_MAX
       );
-      add_action( 'muplugins_loaded', function() {
-        wp_remote_get( 'https://late.example.com/' );
-      });
+      add_action(
+          'muplugins_loaded',
+          function () {
+              wp_remote_get( 'https://late.example.com/' );
+          }
+      );
       """
 
     When I run `wp profile requests --fields=method,url,status`
@@ -84,9 +93,12 @@ Feature: Profile HTTP requests
       """
       <?php
       define( 'WP_HTTP_BLOCK_EXTERNAL', true );
-      add_action( 'muplugins_loaded', function() {
-        wp_remote_head( 'https://example.org/blocked' );
-      });
+      add_action(
+          'muplugins_loaded',
+          function () {
+              wp_remote_head( 'https://example.org/blocked' );
+          }
+      );
       """
 
     When I run `wp profile requests --fields=method,url,status`

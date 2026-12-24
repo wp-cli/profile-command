@@ -1,0 +1,13 @@
+# Opts this package into the static analysis of the PHP blocks in its feature files.
+#
+# The defaults in `wp-cli/wp-cli-tests` (`phpstan/feature-files.neon`) are applied
+# first, so this file only needs to hold package-specific overrides.
+
+parameters:
+	ignoreErrors:
+		# profile-eval-file.feature intentionally calls an empty function to verify
+		# zeroed profiling metrics.
+		-
+			identifier: function.resultUnused
+			message: '#^Call to function wp_cli_do_nothing\(\) on a separate line has no effect\.$#'
+			path: '*/profile-eval-file.feature_L*.php'

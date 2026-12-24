@@ -54,7 +54,7 @@ Feature: Profile a specific hook
       """
       <?php
       function wp_cli_shutdown_hook() {
-        wp_cache_get( 'foo' );
+          wp_cache_get( 'foo' );
       }
       add_action( 'shutdown', 'wp_cli_shutdown_hook' );
       """
@@ -75,7 +75,7 @@ Feature: Profile a specific hook
       """
       <?php
       function wp_cli_shutdown_hook() {
-        wp_cache_get( 'foo' );
+          wp_cache_get( 'foo' );
       }
       add_action( 'shutdown', 'wp_cli_shutdown_hook' );
       """
@@ -95,7 +95,7 @@ Feature: Profile a specific hook
       """
       <?php
       function wp_cli_custom_action_hook() {
-        wp_cache_get( 'foo' );
+          wp_cache_get( 'foo' );
       }
       add_action( 'wp_cli_custom_action', 'wp_cli_custom_action_hook' );
       do_action( 'wp_cli_custom_action' );
@@ -161,7 +161,7 @@ Feature: Profile a specific hook
        * Plugin Name: Resource Test
        */
       function resource_test_init_callback() {
-        wp_cache_get( 'resource_test' );
+          wp_cache_get( 'resource_test' );
       }
       add_action( 'init', 'resource_test_init_callback' );
       """
@@ -173,10 +173,13 @@ Feature: Profile a specific hook
     And a wp-content/mu-plugins/resource-test.php file:
       """
       <?php
-      add_action( 'init', function () {
-        wp_cache_get( 'mu_resource_test_1' );
-        wp_cache_get( 'mu_resource_test_2' );
-      } );
+      add_action(
+          'init',
+          function () {
+              wp_cache_get( 'mu_resource_test_1' );
+              wp_cache_get( 'mu_resource_test_2' );
+          }
+      );
       """
     And a wp-content/themes/resource-test/style.css file:
       """
@@ -191,12 +194,15 @@ Feature: Profile a specific hook
     And a wp-content/themes/resource-test/functions.php file:
       """
       <?php
-      add_action( 'init', function () {
-        wp_cache_get( 'theme_resource_test_1' );
-        wp_cache_get( 'theme_resource_test_2' );
-        wp_cache_get( 'theme_resource_test_3' );
-        wp_cache_get( 'theme_resource_test_4' );
-      } );
+      add_action(
+          'init',
+          function () {
+              wp_cache_get( 'theme_resource_test_1' );
+              wp_cache_get( 'theme_resource_test_2' );
+              wp_cache_get( 'theme_resource_test_3' );
+              wp_cache_get( 'theme_resource_test_4' );
+          }
+      );
       """
     And I run `wp plugin activate resource-test`
     And I run `wp theme activate resource-test`
@@ -221,14 +227,17 @@ Feature: Profile a specific hook
     And a wp-content/mu-plugins/action-test.php file:
       """
       <?php
-      add_action( 'init', function(){
-        static $i;
-        if ( ! isset( $i ) ) {
-          $i = 0;
-        }
-        $i++;
-        WP_CLI::warning( 'Called ' . $i );
-      });
+      add_action(
+          'init',
+          function () {
+              static $i;
+              if ( ! isset( $i ) ) {
+                  $i = 0;
+              }
+              $i++;
+              WP_CLI::warning( 'Called ' . $i );
+          }
+      );
       """
 
     When I try `wp profile hook init`

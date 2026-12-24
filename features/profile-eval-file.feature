@@ -21,7 +21,7 @@ Feature: Profile arbitary file execution
     And a http-request.php file:
       """
       <?php
-      wp_remote_get( "https://www.apple.com/" );
+      wp_remote_get( 'https://www.apple.com/' );
       """
 
     When I run `wp profile eval-file http-request.php --fields=request_count`
@@ -34,14 +34,14 @@ Feature: Profile arbitary file execution
     And a one-miss.php file:
       """
       <?php
-      wp_cache_get( "foo" );
+      wp_cache_get( 'foo' );
       """
     And a two-hits.php file:
       """
       <?php
-      wp_cache_set( "foo", "bar" );
-      wp_cache_get( "foo" );
-      wp_cache_get( "foo" );
+      wp_cache_set( 'foo', 'bar' );
+      wp_cache_get( 'foo' );
+      wp_cache_get( 'foo' );
       """
 
     When I run `wp profile eval-file one-miss.php --fields=cache_hits,cache_misses`
@@ -59,7 +59,13 @@ Feature: Profile arbitary file execution
     And a calls-hook.php file:
       """
       <?php
-      add_filter( 'logout_url', function( $url ) { wp_cache_get( 'foo' ); return $url; });
+      add_filter(
+          'logout_url',
+          function ( $url ) {
+              wp_cache_get( 'foo' );
+              return $url;
+          }
+      );
       wp_logout_url();
       """
 

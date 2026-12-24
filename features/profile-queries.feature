@@ -5,11 +5,14 @@ Feature: Profile database queries
     And a wp-content/mu-plugins/test-queries.php file:
       """
       <?php
-      add_action( 'init', function() {
-        global $wpdb;
-        $wpdb->query( "SELECT 1 as test_query_one" );
-        $wpdb->query( "SELECT 2 as test_query_two" );
-      });
+      add_action(
+          'init',
+          function () {
+              global $wpdb;
+              $wpdb->query( 'SELECT 1 as test_query_one' );
+              $wpdb->query( 'SELECT 2 as test_query_two' );
+          }
+      );
       """
 
     When I run `wp profile queries --fields=query,time`
@@ -82,10 +85,13 @@ Feature: Profile database queries
     And a wp-content/mu-plugins/query-test.php file:
       """
       <?php
-      add_action( 'init', function() {
-        global $wpdb;
-        $wpdb->query( "SELECT 1 as test_query" );
-      });
+      add_action(
+          'init',
+          function () {
+              global $wpdb;
+              $wpdb->query( 'SELECT 1 as test_query' );
+          }
+      );
       """
 
     When I run `wp profile queries --hook=init --fields=query,callback`
@@ -101,8 +107,8 @@ Feature: Profile database queries
       """
       <?php
       function my_test_callback() {
-        global $wpdb;
-        $wpdb->query( "SELECT 2 as callback_test" );
+          global $wpdb;
+          $wpdb->query( 'SELECT 2 as callback_test' );
       }
       add_action( 'init', 'my_test_callback' );
       """
@@ -119,11 +125,14 @@ Feature: Profile database queries
     And a wp-content/mu-plugins/test-threshold.php file:
       """
       <?php
-      add_action( 'init', function() {
-        global $wpdb;
-        $wpdb->queries[] = array( 'SELECT 1 as test_query_fast', 0.01, 'caller' );
-        $wpdb->queries[] = array( 'SELECT 2 as test_query_slow', 0.2, 'caller' );
-      });
+      add_action(
+          'init',
+          function () {
+              global $wpdb;
+              $wpdb->queries[] = array( 'SELECT 1 as test_query_fast', 0.01, 'caller' );
+              $wpdb->queries[] = array( 'SELECT 2 as test_query_slow', 0.2, 'caller' );
+          }
+      );
       """
 
     When I run `wp profile queries --fields=query --time_threshold=0.1`
@@ -143,8 +152,8 @@ Feature: Profile database queries
       """
       <?php
       function my_test_function() {
-        global $wpdb;
-        $wpdb->queries[] = array( 'SELECT 3 as test_caller', 0.01, 'frame1, frame2, frame3' );
+          global $wpdb;
+          $wpdb->queries[] = array( 'SELECT 3 as test_caller', 0.01, 'frame1, frame2, frame3' );
       }
       add_action( 'init', 'my_test_function' );
       """
@@ -166,9 +175,9 @@ Feature: Profile database queries
       """
       <?php
       function my_test_function_strip() {
-        global $wpdb;
-        $wpdb->queries[] = array( 'SELECT 4 as test_caller_strip_1', 0.01, 'WP_CLI\Main, WP_CLI\Profile\Profiler->load_wordpress_with_template(), frame1, frame2' );
-        $wpdb->queries[] = array( 'SELECT 5 as test_caller_strip_2', 0.01, 'WP_CLI\Main, WP_CLI\Profile\Profiler->load_wordpress_with_template, frame3, frame4' );
+          global $wpdb;
+          $wpdb->queries[] = array( 'SELECT 4 as test_caller_strip_1', 0.01, 'WP_CLI\Main, WP_CLI\Profile\Profiler->load_wordpress_with_template(), frame1, frame2' );
+          $wpdb->queries[] = array( 'SELECT 5 as test_caller_strip_2', 0.01, 'WP_CLI\Main, WP_CLI\Profile\Profiler->load_wordpress_with_template, frame3, frame4' );
       }
       add_action( 'init', 'my_test_function_strip' );
       """
